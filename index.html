@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A Little Something for You ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -23,6 +24,8 @@ body {
     overflow-x: hidden;
 }
 
+/* BACKGROUND */
+
 .background {
     position: fixed;
     inset: 0;
@@ -34,24 +37,33 @@ body {
 .floating {
     position: absolute;
     bottom: -50px;
-    animation: floatUp linear infinite;
+    animation: floatUp linear forwards;
     opacity: 0.45;
     pointer-events: none;
+    user-select: none;
 }
 
 @keyframes floatUp {
-    from {
+    0% {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
+
     15% {
         opacity: 0.5;
     }
-    to {
+
+    85% {
+        opacity: 0.5;
+    }
+
+    100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
+
+/* MAIN CONTAINER */
 
 .container {
     position: relative;
@@ -79,11 +91,14 @@ body {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
+
+/* CARD */
 
 .card {
     background: rgba(255, 255, 255, 0.66);
@@ -103,6 +118,8 @@ h1 {
     line-height: 1.4;
 }
 
+/* LETTER */
+
 .letter {
     text-align: left;
     font-size: 15px;
@@ -113,6 +130,8 @@ h1 {
 .letter p {
     margin-bottom: 17px;
 }
+
+/* PROPOSAL */
 
 .proposal-text {
     font-size: 16px;
@@ -128,6 +147,8 @@ h1 {
     color: #b7487b;
     font-weight: 500;
 }
+
+/* BUTTONS */
 
 button {
     font-family: 'Poppins', sans-serif;
@@ -154,7 +175,8 @@ button {
 
 .buttons {
     position: relative;
-    height: 160px;
+    width: 100%;
+    height: 220px;
     margin-top: 25px;
     display: flex;
     align-items: center;
@@ -181,6 +203,8 @@ button {
     z-index: 3;
 }
 
+/* YES RESPONSE */
+
 #finalMessage {
     display: none;
     margin-top: 30px;
@@ -190,6 +214,8 @@ button {
     line-height: 1.7;
     animation: appear 1s ease;
 }
+
+/* MOBILE */
 
 @media (max-width: 600px) {
     .card {
@@ -212,7 +238,12 @@ button {
     .proposal-text h1 {
         font-size: 34px;
     }
+
+    .buttons {
+        height: 220px;
+    }
 }
+
 </style>
 </head>
 
@@ -225,6 +256,7 @@ button {
     <!-- PAGE 1: THE LETTER -->
 
     <section class="page active" id="page1">
+
         <div class="card">
 
             <h1>A Little Something from My Heart ❤️</h1>
@@ -297,12 +329,14 @@ button {
             </button>
 
         </div>
+
     </section>
 
 
     <!-- PAGE 2: THE PROPOSAL -->
 
     <section class="page" id="page2">
+
         <div class="card">
 
             <div class="proposal-text">
@@ -353,73 +387,128 @@ button {
             </div>
 
             <div id="finalMessage">
+
                 Yayyy! ❤️🥹<br>
+
                 You just made my New Year<br>
                 the most beautiful one ever.<br>
+
                 <span style="font-size:20px">
                     I promise to make you smile. 💕
                 </span>
+
             </div>
 
         </div>
+
     </section>
 
 </div>
 
+
 <script>
 
-// PAGE TRANSITION
+// ==========================================
+// 1. PAGE TRANSITION
+// ==========================================
 
 function nextPage() {
+
     document.getElementById("page1").classList.remove("active");
+
     document.getElementById("page2").classList.add("active");
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 }
 
 
-// FLOATING HEARTS AND STARS
+// ==========================================
+// 2. CONTINUOUS HEART BLOSSOM ON BOTH PAGES
+// ==========================================
 
 const background = document.getElementById("background");
 
 const symbols = ["❤️", "💕", "✨", "💗", "🌸"];
 
 function createFloatingItem(symbol) {
+
     const item = document.createElement("div");
 
     item.className = "floating";
     item.innerHTML = symbol;
 
+    const duration = 8 + Math.random() * 15;
+
     item.style.left = Math.random() * 100 + "%";
-    item.style.fontSize = (12 + Math.random() * 20) + "px";
-    item.style.animationDuration = (8 + Math.random() * 15) + "s";
-    item.style.animationDelay = (Math.random() * 5) + "s";
+
+    item.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    item.style.animationDuration =
+        duration + "s";
+
+    // Spread initial blossom across different animation stages
+    item.style.animationDelay =
+        -(Math.random() * duration) + "s";
 
     background.appendChild(item);
 
-    setTimeout(() => item.remove(), 25000);
+    // Remove only after animation finishes
+    item.addEventListener("animationend", function() {
+        item.remove();
+    });
+
 }
 
-for (let i = 0; i < 30; i++) {
+
+// Initial blossom
+
+for (let i = 0; i < 35; i++) {
+
     createFloatingItem(
         symbols[Math.floor(Math.random() * symbols.length)]
     );
+
 }
 
 
-// NO BUTTON ESCAPE LOGIC
+// Keep creating hearts forever
+
+setInterval(function() {
+
+    createFloatingItem(
+        symbols[Math.floor(Math.random() * symbols.length)]
+    );
+
+}, 500);
+
+
+// ==========================================
+// 3. SMART NO BUTTON MOVEMENT
+// ==========================================
 
 const noButton = document.getElementById("noButton");
+
 const buttonArea = document.getElementById("buttonArea");
 
-// Cursor detection threshold
+const yesButton = document.querySelector(".yes");
+
+// Cursor detection distance
 const escapeDistance = 120;
 
-// Minimum distance from previous button position
+// Minimum jump distance from previous position
 const minimumJumpDistance = 180;
+
+// Minimum distance from YES button
+const minimumYesDistance = 140;
+
+// Minimum vertical separation from YES button
+const minimumVerticalDistance = 65;
+
 
 function moveNoButton() {
 
@@ -428,49 +517,126 @@ function moveNoButton() {
     const buttonWidth = noButton.offsetWidth;
     const buttonHeight = noButton.offsetHeight;
 
-    const maxX = area.width - buttonWidth;
-    const maxY = area.height - buttonHeight;
+    const centerX = area.width / 2;
 
-    // Current position relative to button area
-    const currentX = parseFloat(noButton.style.left) ||
-        noButton.offsetLeft;
+    // Current NO button position
+    const currentX = noButton.offsetLeft;
+    const currentY = noButton.offsetTop;
 
-    const currentY = parseFloat(noButton.style.top) ||
-        noButton.offsetTop;
+    // Determine which half currently contains NO
+    const isOnLeft = currentX + buttonWidth / 2 < centerX;
 
-    let newX, newY;
-    let distance = 0;
-    let attempts = 0;
+    // If NO is on left, destination must be right.
+    // If NO is on right, destination must be left.
+    const minX = isOnLeft
+        ? centerX + 12
+        : 8;
 
-    // Keep trying until a sufficiently distant position is found
-    do {
+    const maxX = isOnLeft
+        ? area.width - buttonWidth - 8
+        : centerX - buttonWidth - 12;
 
-        newX = Math.random() * Math.max(0, maxX);
-        newY = Math.random() * Math.max(0, maxY);
+    // YES button position relative to button area
+    const yesRect = yesButton.getBoundingClientRect();
 
-        distance = Math.hypot(
-            newX - currentX,
-            newY - currentY
+    const yesCenterX =
+        yesRect.left + yesRect.width / 2 - area.left;
+
+    const yesCenterY =
+        yesRect.top + yesRect.height / 2 - area.top;
+
+    let newX = currentX;
+    let newY = currentY;
+
+    let bestX = currentX;
+    let bestY = currentY;
+    let bestScore = -Infinity;
+
+    let foundPosition = false;
+
+    // Search for a good random destination
+    for (let i = 0; i < 300; i++) {
+
+        const candidateX =
+            minX + Math.random() * Math.max(0, maxX - minX);
+
+        const candidateY =
+            5 + Math.random() * Math.max(
+                0,
+                area.height - buttonHeight - 10
+            );
+
+        // Distance from previous NO position
+        const jumpDistance = Math.hypot(
+            candidateX - currentX,
+            candidateY - currentY
         );
 
-        attempts++;
+        // Distance from YES button
+        const distanceFromYes = Math.hypot(
+            candidateX + buttonWidth / 2 - yesCenterX,
+            candidateY + buttonHeight / 2 - yesCenterY
+        );
 
-    } while (
-        distance < minimumJumpDistance &&
-        attempts < 100
-    );
+        // Vertical separation from YES
+        const verticalDistance = Math.abs(
+            candidateY + buttonHeight / 2 - yesCenterY
+        );
 
+        // Score for fallback position
+        const score =
+            Math.min(jumpDistance, 500) +
+            Math.min(distanceFromYes, 400) +
+            Math.min(verticalDistance, 150);
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestX = candidateX;
+            bestY = candidateY;
+        }
+
+        // All movement conditions must be satisfied
+        if (
+            jumpDistance >= minimumJumpDistance &&
+            distanceFromYes >= minimumYesDistance &&
+            verticalDistance >= minimumVerticalDistance
+        ) {
+
+            newX = candidateX;
+            newY = candidateY;
+
+            foundPosition = true;
+            break;
+        }
+
+    }
+
+    // Use best available fallback if no perfect position is found
+    if (!foundPosition) {
+        newX = bestX;
+        newY = bestY;
+    }
+
+    // Move the button
     noButton.style.position = "absolute";
+
     noButton.style.left = newX + "px";
+
     noButton.style.top = newY + "px";
+
 }
 
 
-// Detect cursor proximity
+// ==========================================
+// 4. CURSOR PROXIMITY DETECTION
+// ==========================================
 
 buttonArea.addEventListener("mousemove", function(e) {
 
-    if (!document.getElementById("page2").classList.contains("active")) {
+    if (
+        !document.getElementById("page2")
+        .classList.contains("active")
+    ) {
         return;
     }
 
@@ -479,30 +645,42 @@ buttonArea.addEventListener("mousemove", function(e) {
     const mouseX = e.clientX;
     const mouseY = e.clientY;
 
-    const buttonX = rect.left + rect.width / 2;
-    const buttonY = rect.top + rect.height / 2;
+    const buttonCenterX =
+        rect.left + rect.width / 2;
+
+    const buttonCenterY =
+        rect.top + rect.height / 2;
 
     const distance = Math.hypot(
-        mouseX - buttonX,
-        mouseY - buttonY
+        mouseX - buttonCenterX,
+        mouseY - buttonCenterY
     );
 
     if (distance < escapeDistance) {
+
         moveNoButton();
+
     }
 
 });
 
 
-// MOBILE TOUCH SUPPORT
+// ==========================================
+// 5. MOBILE TOUCH SUPPORT
+// ==========================================
 
 noButton.addEventListener("touchstart", function(e) {
+
     e.preventDefault();
+
     moveNoButton();
+
 }, { passive: false });
 
 
-// YES BUTTON RESPONSE
+// ==========================================
+// 6. YES BUTTON RESPONSE
+// ==========================================
 
 function sayYes() {
 
@@ -510,9 +688,13 @@ function sayYes() {
 
     document.getElementById("finalMessage").style.display = "block";
 
+    // Extra heart celebration
     for (let i = 0; i < 40; i++) {
+
         createFloatingItem("❤️");
+
     }
+
 }
 
 </script>
