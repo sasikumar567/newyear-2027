@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something for You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe4f0, #f2e4ff, #ffddeb);
+    font-family: 'Poppins', sans-serif;
+    color: #75465d;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.5;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+}
+
+.page {
+    width: 100%;
+    max-width: 650px;
+    display: none;
+    animation: appear 1s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 25px;
+    padding: 45px 40px;
+    box-shadow: 0 15px 45px rgba(190, 120, 160, 0.16);
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #bd527f;
+    font-size: 34px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.letter {
+    text-align: left;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.letter p {
+    margin-bottom: 17px;
+}
+
+.proposal-text {
+    font-size: 16px;
+    line-height: 2.2;
+    font-weight: 300;
+}
+
+.proposal-text h1 {
+    font-size: 42px;
+}
+
+.highlight {
+    color: #b7487b;
+    font-weight: 500;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.primary {
+    margin-top: 25px;
+    background: #d77ca8;
+    color: white;
+    box-shadow: 0 5px 20px rgba(190, 100, 150, 0.25);
+}
+
+.primary:hover {
+    background: #bd527f;
+    transform: scale(1.05);
+}
+
+.buttons {
+    position: relative;
+    height: 160px;
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.yes {
+    background: #d77ca8;
+    color: white;
+    box-shadow: 0 5px 20px rgba(190, 100, 150, 0.25);
+    z-index: 2;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+    background: #bd527f;
+}
+
+.no {
+    background: #eee0f5;
+    color: #916b9e;
+    position: relative;
+    z-index: 3;
+}
+
+#finalMessage {
+    display: none;
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    color: #bd527f;
+    font-size: 25px;
+    line-height: 1.7;
+    animation: appear 1s ease;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .letter {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .proposal-text {
+        font-size: 14px;
+    }
+
+    .proposal-text h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<div class="container">
+
+    <!-- PAGE 1: THE LETTER -->
+
+    <section class="page active" id="page1">
+        <div class="card">
+
+            <h1>A Little Something from My Heart ❤️</h1>
+
+            <div class="letter">
+
+                <p>Hello, my dear. ❤️</p>
+
+                <p>
+                I may not be your dear, but you are mine now,
+                and hopefully, forever. 💕
+                </p>
+
+                <p>
+                Throughout this year, I tried so many times
+                to convince you of my love and to impress you.
+                </p>
+
+                <p>But all my efforts went in vain. 💔</p>
+
+                <p>Still, thank you.</p>
+
+                <p>
+                Thank you for coming back into my life and,
+                once again, finding a place in my heart.
+                </p>
+
+                <p>
+                Thank you for bringing back the poetry
+                I had lost over the years.
+                </p>
+
+                <p>
+                Thank you for bringing back the hope
+                that once gave me strength.
+                </p>
+
+                <p>
+                Thank you for the pleasant conversations,
+                the dinners, and the beautiful memories.
+                </p>
+
+                <p>
+                Thank you for tolerating my madness,
+                my irritations, and my endless disturbances.
+                </p>
+
+                <p>
+                And yet, there is so much more waiting
+                for you in this journey.
+                </p>
+
+                <p>One last thing…</p>
+
+                <p>
+                2026 may come to an end, and even 2027 may
+                pass us by, but my love for you will never fade.
+                </p>
+
+                <p>Trust me.</p>
+
+                <p>
+                All I ask for is just one chance. ❤️
+                </p>
+
+            </div>
+
+            <button class="primary" onclick="nextPage()">
+                One More Thing ❤️
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 2: THE PROPOSAL -->
+
+    <section class="page" id="page2">
+        <div class="card">
+
+            <div class="proposal-text">
+
+                <h1>Happy New Year! ❤️</h1>
+
+                <p>
+                    I wish all your wishes come true. ✨
+                </p>
+
+                <br>
+
+                <p>
+                    But I don't need to wish for you
+                    to find your soulmate…
+                </p>
+
+                <br>
+
+                <p class="highlight">
+                    Because your soulmate is already here. ❤️
+                </p>
+
+                <br>
+
+                <p>
+                    He is just waiting for your acceptance.
+                </p>
+
+                <br>
+
+                <p class="highlight">
+                    Will you? 🥹
+                </p>
+
+            </div>
+
+            <div class="buttons" id="buttonArea">
+
+                <button class="yes" onclick="sayYes()">
+                    Yes ❤️
+                </button>
+
+                <button class="no" id="noButton">
+                    No 🙈
+                </button>
+
+            </div>
+
+            <div id="finalMessage">
+                Yayyy! ❤️🥹<br>
+                You just made my New Year<br>
+                the most beautiful one ever.<br>
+                <span style="font-size:20px">
+                    I promise to make you smile. 💕
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<script>
+
+// PAGE TRANSITION
+
+function nextPage() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// FLOATING HEARTS AND STARS
+
+const background = document.getElementById("background");
+
+const symbols = ["❤️", "💕", "✨", "💗", "🌸"];
+
+function createFloatingItem(symbol) {
+    const item = document.createElement("div");
+
+    item.className = "floating";
+    item.innerHTML = symbol;
+
+    item.style.left = Math.random() * 100 + "%";
+    item.style.fontSize = (12 + Math.random() * 20) + "px";
+    item.style.animationDuration = (8 + Math.random() * 15) + "s";
+    item.style.animationDelay = (Math.random() * 5) + "s";
+
+    background.appendChild(item);
+
+    setTimeout(() => item.remove(), 25000);
+}
+
+for (let i = 0; i < 30; i++) {
+    createFloatingItem(
+        symbols[Math.floor(Math.random() * symbols.length)]
+    );
+}
+
+
+// NO BUTTON ESCAPE LOGIC
+
+const noButton = document.getElementById("noButton");
+const buttonArea = document.getElementById("buttonArea");
+
+// Cursor detection threshold
+const escapeDistance = 120;
+
+// Minimum distance from previous button position
+const minimumJumpDistance = 180;
+
+function moveNoButton() {
+
+    const area = buttonArea.getBoundingClientRect();
+
+    const buttonWidth = noButton.offsetWidth;
+    const buttonHeight = noButton.offsetHeight;
+
+    const maxX = area.width - buttonWidth;
+    const maxY = area.height - buttonHeight;
+
+    // Current position relative to button area
+    const currentX = parseFloat(noButton.style.left) ||
+        noButton.offsetLeft;
+
+    const currentY = parseFloat(noButton.style.top) ||
+        noButton.offsetTop;
+
+    let newX, newY;
+    let distance = 0;
+    let attempts = 0;
+
+    // Keep trying until a sufficiently distant position is found
+    do {
+
+        newX = Math.random() * Math.max(0, maxX);
+        newY = Math.random() * Math.max(0, maxY);
+
+        distance = Math.hypot(
+            newX - currentX,
+            newY - currentY
+        );
+
+        attempts++;
+
+    } while (
+        distance < minimumJumpDistance &&
+        attempts < 100
+    );
+
+    noButton.style.position = "absolute";
+    noButton.style.left = newX + "px";
+    noButton.style.top = newY + "px";
+}
+
+
+// Detect cursor proximity
+
+buttonArea.addEventListener("mousemove", function(e) {
+
+    if (!document.getElementById("page2").classList.contains("active")) {
+        return;
+    }
+
+    const rect = noButton.getBoundingClientRect();
+
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    const buttonX = rect.left + rect.width / 2;
+    const buttonY = rect.top + rect.height / 2;
+
+    const distance = Math.hypot(
+        mouseX - buttonX,
+        mouseY - buttonY
+    );
+
+    if (distance < escapeDistance) {
+        moveNoButton();
+    }
+
+});
+
+
+// MOBILE TOUCH SUPPORT
+
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+}, { passive: false });
+
+
+// YES BUTTON RESPONSE
+
+function sayYes() {
+
+    document.getElementById("buttonArea").style.display = "none";
+
+    document.getElementById("finalMessage").style.display = "block";
+
+    for (let i = 0; i < 40; i++) {
+        createFloatingItem("❤️");
+    }
+}
+
+</script>
+
+</body>
+</html>
